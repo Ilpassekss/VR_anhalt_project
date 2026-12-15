@@ -3,7 +3,12 @@ guid: fa120c508d0677044b555c3fc5051ad5
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: uv_checker_material_uv_grid_4096x4096
+    second: {fileID: 2100000, guid: 283937b3390b3de41aaea7d79cd07546, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

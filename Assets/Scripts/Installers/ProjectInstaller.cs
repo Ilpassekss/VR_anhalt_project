@@ -15,8 +15,6 @@ public class ProjectInstaller : MonoInstaller
         Container.Bind<GameBootstrapper>().FromComponentInHierarchy().AsSingle();
         Container.Bind<StateMachine<IGameState>>().AsSingle();
         Container.Bind<ISceneLoader>().To<SceneLoader>().AsSingle();
-        
-
 
         // determination of all base game states 
         Container.Bind<GameplayState>().AsSingle();

@@ -1,14 +1,9 @@
 fileFormatVersion: 2
-guid: 0a6957278062dda47861d0c602294e70
+guid: a6b153c06e072df4e8374d55f64573da
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: play_sector.001
-    second: {fileID: 2100000, guid: ee68edbd65bab0446a964f770882d637, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0

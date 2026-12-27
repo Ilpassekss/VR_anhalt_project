@@ -1,14 +1,31 @@
 using UnityEngine;
+using Zenject;
 
 public class MainMenuState : IGameState
 {
+
+    private StateMachine<IGameState> _fsm;
+
+    [Inject]
+    public void Construct(StateMachine<IGameState> gameStateMachine)
+    {
+        _fsm = gameStateMachine;
+    }
+
     public void Enter()
     {
-        throw new System.NotImplementedException();
+        Debug.Log("MainMenuState runs");
     }
 
     public void Exit()
     {
-        throw new System.NotImplementedException();
+        EnterGamePlayScene();
+        Debug.Log("MainMenuState ewit");
+    }
+
+    // hardcoded solution. Ideally, it should be replaced with a more flexible method.
+    private void EnterGamePlayScene()
+    {
+        _fsm.Enter<LoadingState>().LoadScene<GameplayState>(PlayingScene.BowlingOneLineScene, () => Debug.Log("out of main menu"));
     }
 }

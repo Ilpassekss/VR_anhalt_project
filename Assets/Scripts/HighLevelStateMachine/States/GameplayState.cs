@@ -4,11 +4,11 @@ public class GameplayState : IGameState
 {
     public void Enter()
     {
-        throw new System.NotImplementedException();
+        Debug.Log("GameplayState runs");
     }
 
     public void Exit()
     {
-        throw new System.NotImplementedException();
+        Debug.Log("GameplayState ewit");
     }
 }

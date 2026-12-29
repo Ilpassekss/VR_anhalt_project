@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 public class MainMenuUIController : MonoBehaviour
 {
@@ -11,6 +12,12 @@ public class MainMenuUIController : MonoBehaviour
 
     
     private MainMenuController _mainMenuController;
+
+    [Inject]
+    public void Construct(MainMenuController mainMenuController)
+    {
+        _mainMenuController = mainMenuController;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

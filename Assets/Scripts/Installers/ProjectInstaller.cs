@@ -3,6 +3,7 @@ using Zenject;
 
 public class ProjectInstaller : MonoInstaller
 {
+    [SerializeField] private BowlingGameSessionContainer BowlingGameSessionContainer;
     
     private void Awake()
     {
@@ -19,6 +20,8 @@ public class ProjectInstaller : MonoInstaller
         // determination of all base game states 
         Container.Bind<GameplayState>().AsSingle();
         Container.Bind<MainMenuState>().AsSingle();
+
+        Container.BindInstance(BowlingGameSessionContainer).WithId("BowlingGameSessionContainer").AsSingle();
     }
 
 }

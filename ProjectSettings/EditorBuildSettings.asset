@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BowlingOneLineScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/LoadingScene.unity
+    guid: f7da4a78af51c8b4a9bfb641a95fd550
+  - enabled: 1
+    path: Assets/Scenes/MenuScene.unity
+    guid: 0fd16fdba15c7374ba3a39de22a3a3db
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 0c937d4b8b614254e96327cff2cfa351, type: 2}

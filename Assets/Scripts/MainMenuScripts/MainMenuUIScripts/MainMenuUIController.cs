@@ -10,24 +10,60 @@ public class MainMenuUIController : MonoBehaviour
     [SerializeField] private Button MinusPlayerBtn;
     [SerializeField] private TMP_Text CountOfPlayersPanel;
 
-    
     private MainMenuController _mainMenuController;
 
     [Inject]
     public void Construct(MainMenuController mainMenuController)
     {
         _mainMenuController = mainMenuController;
+
+        _mainMenuController.ChangePlayersCount += RefreshCountOfPlayersPanel;
+
+
+        RefreshCountOfPlayersPanel(_mainMenuController.PlayersCount);
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnEnable()
     {
-        
+        AddPlayerBtn.onClick.AddListener(OnAddPlayerClicked);
+        MinusPlayerBtn.onClick.AddListener(OnRemovePlayerClicked);
+        GoToBowlingLineBtn.onClick.AddListener(GoToBowlingLine);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDisable()
     {
-        
+        AddPlayerBtn.onClick.RemoveListener(OnAddPlayerClicked);
+        MinusPlayerBtn.onClick.RemoveListener(OnRemovePlayerClicked);
+        GoToBowlingLineBtn.onClick.RemoveListener(GoToBowlingLine);
+    }
+
+    private void OnAddPlayerClicked()
+    {
+        _mainMenuController.AddPlayer();
+    }
+
+    private void OnRemovePlayerClicked()
+    {
+        _mainMenuController.RemovePlayer();
+    }
+
+    private void RefreshCountOfPlayersPanel(int playersCount)
+    {
+        CountOfPlayersPanel.text = playersCount.ToString();
+        AddPlayerBtn.interactable = _mainMenuController.CanAddPlayer;
+        MinusPlayerBtn.interactable = _mainMenuController.CanRemovePlayer;
+    }
+
+    private void GoToBowlingLine()
+    {
+        _mainMenuController.GoToBowlingScene();
+    }
+
+    private void OnDestroy()
+    {
+        if (_mainMenuController != null)
+        {
+            _mainMenuController.ChangePlayersCount -= RefreshCountOfPlayersPanel;
+        }
     }
 }

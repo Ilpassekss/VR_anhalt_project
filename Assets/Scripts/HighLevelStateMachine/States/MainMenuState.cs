@@ -19,13 +19,6 @@ public class MainMenuState : IGameState
 
     public void Exit()
     {
-        EnterGamePlayScene();
-        Debug.Log("MainMenuState ewit");
-    }
-
-    // hardcoded solution. Ideally, it should be replaced with a more flexible method.
-    private void EnterGamePlayScene()
-    {
-        _fsm.Enter<LoadingState>().LoadScene<GameplayState>(PlayingScene.BowlingOneLineScene, () => Debug.Log("out of main menu"));
+        Debug.Log("MainMenuState exit");
     }
 }
